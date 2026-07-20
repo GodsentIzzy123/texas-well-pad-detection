@@ -1,0 +1,34 @@
+{
+  "experiment": "binary_well_pad_detector_n500",
+  "platform": "Google Colab Tesla T4",
+  "device": "cuda",
+  "backbone": "resnet50",
+  "small_objects": true,
+  "image_size": 416,
+  "epochs": 10,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "train": {
+    "n500_patches": 500,
+    "negatives": 150,
+    "pad_box_half_m": 80
+  },
+  "validation": {
+    "best_f1": 0.6717557251908397,
+    "score_thresh": 0.2
+  },
+  "test": {
+    "precision": 0.7174770039421814,
+    "recall": 0.5836451095670764,
+    "f1": 0.6436781609195402,
+    "tp": 1092,
+    "fp": 430,
+    "fn": 779,
+    "score_thresh": 0.2,
+    "iou_thresh": 0.3
+  },
+  "baseline_comparison": {
+    "n100_local_mps_f1": 0.002881407340006066,
+    "note": "n100 baseline used MobileNet, 256px, smaller train set"
+  }
+}

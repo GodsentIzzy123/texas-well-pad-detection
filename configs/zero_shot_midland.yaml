@@ -1,0 +1,37 @@
+# Zero-shot: AWD pretrained model → Texas imagery (no Texas fine-tuning)
+experiment:
+  name: zero_shot_midland
+  mode: zero_shot
+  seed: 42
+
+source:
+  dataset: awd
+  # Relative to third_party/Alberta_Wells_Dataset after setup
+  checkpoint: null  # set after reproducing AWD baseline
+  task: detection  # detection | segmentation
+
+target:
+  region: texas
+  county: midland
+  county_fips: "329"
+  basin: permian
+  label_granularity: pad  # NOT individual API wellbores
+  pads_geojson: data/processed/pads/pads_329.geojson
+  splits_json: data/processed/splits/splits_329.json
+  split: test
+
+imagery:
+  # Interim: Sentinel-2 while Planet E&R is pending. Switch to planetscope when approved.
+  sensor: sentinel2  # planetscope | sentinel2
+  patch_size_m: 1050
+  bands: [red, green, blue, nir]
+  note: "Sensor mismatch vs AWD (3m Planet → 10m S2); re-run with Planet for camera-ready"
+
+eval:
+  metrics: [ap50, precision, recall, f1, fp_per_km2]
+  iou_threshold: 0.5
+  distance_threshold_m: 50
+  report_by_basin: true
+
+output:
+  dir: outputs/zero_shot_midland

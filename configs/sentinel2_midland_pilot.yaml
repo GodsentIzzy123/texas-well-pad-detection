@@ -1,0 +1,29 @@
+# Interim Sentinel-2 imagery for Midland while Planet E&R access is pending.
+# Sensor gap vs AWD (~3 m PlanetScope → ~10 m Sentinel-2) must be reported in the paper.
+experiment:
+  name: sentinel2_midland_smoke
+  mode: imagery_fetch
+  sensor: sentinel2
+  note: Replace with PlanetScope when Education & Research access is approved
+
+target:
+  county: midland
+  county_fips: "329"
+  pads_geojson: data/processed/pads/pads_329.geojson
+  splits_json: data/processed/splits/splits_329.json
+  split: test
+  max_pads: 50  # smoke test; raise after verifying
+
+imagery:
+  sensor: sentinel2
+  source: microsoft_planetary_computer
+  collection: sentinel-2-l2a
+  bands: [B04, B03, B02, B08]  # RGB + NIR @ 10 m
+  patch_size_m: 1050
+  max_cloud: 20
+  datetime: "2023-06-01/2024-09-30"
+  out_dir: data/processed/patches/sentinel2/fips_329/test
+
+planet_followup:
+  apply_url: https://www.planet.com/industries/education-and-research/
+  reason: Match AWD 3 m PlanetScope for fairer transfer evaluation

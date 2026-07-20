@@ -1,0 +1,47 @@
+# Data & artifacts (large / licensed)
+data/raw/
+data/interim/
+data/processed/
+data/imagery/
+downloads/
+checkpoints/
+outputs/
+runs/
+wandb/
+mlruns/
+
+# AWD vendor checkout
+third_party/Alberta_Wells_Dataset/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+
+# Notebooks / IDE
+.ipynb_checkpoints/
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / credentials
+credentials/
+*.pem
+planet_api_key*
+*.h5
+*.hdf5
+*.tar.gz
+*.zip
+!configs/**/*.yaml

@@ -1,0 +1,55 @@
+[project]
+name = "awd-texas-transfer"
+version = "0.1.0"
+description = "Cross-region transfer learning: Alberta Wells Dataset (AWD) → Texas RRC well-pad detection"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Texas Oil Transfer Learning" }]
+
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "geopandas>=0.14",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "scipy>=1.11",
+  "scikit-learn>=1.3",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+  "requests>=2.31",
+  "rasterio>=1.3",
+  "pillow>=10.0",
+  "matplotlib>=3.8",
+  "pystac-client>=0.7",
+  "planetary-computer>=1.0",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "segmentation-models-pytorch>=0.3",
+]
+notebook = [
+  "jupyter>=1.0",
+  "ipykernel>=6.25",
+]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.1",
+]
+
+[project.scripts]
+awd-tx = "awd_texas.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

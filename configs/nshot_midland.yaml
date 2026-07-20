@@ -1,0 +1,51 @@
+# Fine-tune AWD on nested Texas label budgets; evaluate on held-out Texas test
+experiment:
+  name: nshot_midland
+  mode: finetune
+  seed: 42
+
+source:
+  dataset: awd
+  checkpoint: null
+  task: detection
+
+target:
+  region: texas
+  county: midland
+  county_fips: "329"
+  basin: permian
+  label_granularity: pad
+  pads_geojson: data/processed/pads/pads_329.geojson
+  splits_json: data/processed/splits/splits_329.json
+  # Nested budgets from splits file: n50 ⊂ n100 ⊂ n500 ⊂ n1000
+  budgets: [50, 100, 500, 1000]
+
+baselines:
+  - name: awd_zero_shot
+    init: awd
+    train_budget: 0
+  - name: awd_finetune
+    init: awd
+    train_budget: from_budgets
+  - name: texas_scratch
+    init: random
+    train_budget: from_budgets
+
+imagery:
+  sensor: planetscope
+  patch_size_m: 1050
+  bands: [red, green, blue, nir]
+
+train:
+  max_epochs: 50
+  batch_size: 8
+  lr: 1.0e-4
+  early_stopping_patience: 10
+
+eval:
+  metrics: [ap50, precision, recall, f1, fp_per_km2]
+  iou_threshold: 0.5
+  distance_threshold_m: 50
+
+output:
+  dir: outputs/nshot_midland
